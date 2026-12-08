@@ -81,6 +81,10 @@ needs-restarting -r
 ```
 kcli create pool -p /var/lib/libvirt/images default 
 ```
+#### Optional: Create Image Separately
+```
+kcli download image -P url="_RHEL_IMAGE_URL_" "_RHEL_IMAGE_NAME_"
+```
 #### Create RHCS Cluster - Colocated
 ```
 kcli create plan -f rhcs-cluster.redhat.lab.kcli -P "plan=rhcs-cluster" -P "nodes=4" -P "ip_offset=10" \
