@@ -88,7 +88,7 @@ dns-{{ plan }}.{{ storage_frontend_network_domain }}:
   # Require dhcp on network
   reservedns: true
   sharedkey: true
-  keys: [/root/.ssh/id_rsa.pub]
+  keys: [/root/.ssh/id_ed25519.pub]
   privatekey: true
   rhnuser: {{ rhnuser }}
   rhnpassword: {{ rhnpassword }}
