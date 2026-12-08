@@ -18,6 +18,8 @@ subscription-manager register --username _RHN_USERNAME_
 dnf update -y
 dnf install tmux mc podman-docker bash-completion vim jq tar git yum-utils  -y
 ssh-keygen
+test -s /root/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -f /root/.ssh/id_ed25519
+ssh-keygen -lf /root/.ssh/id_ed25519.pub
 ```
 #### Install libvirt (KVM Virtualization) - RHEL 9.x :
 ```
@@ -34,6 +36,8 @@ systemctl disable --now libvirtd.service libvirtd.socket libvirtd-ro.socket libv
 systemctl enable --now virtqemud.socket virtnetworkd.socket virtstoraged.socket virtnodedevd.socket virtnwfilterd.socket virtsecretd.socket virtinterfaced.socket virtproxyd.socket 
 systemctl list-units 'virt*' --all
 sudo virt-host-validate qemu
+test -c /dev/kvm && echo "KVM available"
+cat /sys/module/kvm_intel/parameters/nested
 ```
 #### Install Local NTP Server:
 ```
